@@ -1,0 +1,14 @@
+{
+  "name": "automatic-schedule-text-mvp",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build:workflow": "node scripts/build-workflow.mjs",
+    "preview": "node scripts/preview.mjs",
+    "benchmark:compare": "node scripts/compare-text-models.mjs"
+  }
+}

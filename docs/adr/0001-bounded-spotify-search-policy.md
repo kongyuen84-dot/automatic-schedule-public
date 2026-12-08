@@ -1,0 +1,3 @@
+# Separate bounded Spotify search coverage from artist catalogue completeness
+
+Actual Spotify access returned no artist albums while a fixed JP artist-only search returned54 verified same-artist tracks across six pages, so requiring album enumeration alone would prevent the user's authorized automatic spelling corrections. We chose an explicit v2 policy that accepts a fully audited current-market search result set, retaining `complete:false` and `completeArtistCatalog:false`; v1 keeps its original catalogue boundary. This trades catalogue-wide uniqueness for uniqueness within a declared market/query scope, and the durable policy version and audit must survive because resulting Calendar enrichment cannot be silently reinterpreted later.

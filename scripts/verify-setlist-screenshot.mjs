@@ -1,0 +1,17 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {runCycle} from '../src/coordinator.mjs';
+import {ollamaAdapter} from '../src/ollama.mjs';
+const path=process.argv[2];if(!path)throw new Error('screenshot path required');
+const url='https://pbs.twimg.com/media/screenshot_fixture.png';
+const image=(await readFile(path)).toString('base64'),data=new Map();
+const tables={async get(t,k){return data.get(t+k)??[];},async upsert(t,k,r){data.set(t+k,[r]);return [r];},async findEvents(){return [];},async findJobs(){return [...data.entries()].filter(([k])=>k.startsWith('Processing Queue')).flatMap(([,r])=>r);}};
+const settings={name:'qwen3.5:9b-q4_K_M',numCtx:8192,numPredict:2500,maxInputBytes:14000};
+const api=ollamaAdapter(),responses=[];
+const model=Object.fromEntries(['ps','extract','unload'].map(name=>[name,async req=>{const start=performance.now(),response=await api[name](req);responses.push({operation:name,durationMs:performance.now()-start,response});return response;}]));
+const input={version:1,namespace:'setlist-screenshot-fixture',sourceId:'sukiiro_drop',cycleId:'screenshot-v1',retrievedAt:new Date().toISOString(),identityMatching:true,posts:[{id:'screenshot:1000137392.png',revision:'supplied-v1',sourceKind:'screenshot-fixture',url:'supplied-screenshot:1000137392.png',text:'「SELENE PRINCESS」#85 ありがとうございました\n#透色セトリ',references:[],media:[{type:'photo',url}]}],model:settings,setlistVision:{enabled:true,autoSync:false,model:settings,maxJobs:1,maxImages:1,maxBytes:8388608}};
+const start=performance.now();
+const result=await runCycle(input,{tables,model,media:{async prepare(){return {images:[{url,base64:image,mimeType:'image/png'}]};}}});
+const job=result.queue.find(j=>j.kind==='setlist');
+const report={fixture:'Supplied screenshot with synthetic source; no X fetch, no native tables or Calendar writes',durationMs:performance.now()-start,result,responses};
+await writeFile(new URL('../outputs/setlist-screenshot-cycle.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({durationMs:report.durationMs,status:result.status,job,modelsAfter:responses.filter(r=>r.operation==='ps').at(-1)?.response.body.models}));

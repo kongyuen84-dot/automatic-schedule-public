@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "tables": [
+    {
+      "name": "Sync State",
+      "columns": {
+        "key": "string",
+        "source_id": "string",
+        "status": "string",
+        "payload_json": "string"
+      },
+      "domainKey": "key",
+      "matching": "allConditions",
+      "uniqueness": "single-writer prerequisite; no database uniqueness guarantee"
+    },
+    {
+      "name": "Raw Posts",
+      "columns": {
+        "key": "string",
+        "source_id": "string",
+        "status": "string",
+        "payload_json": "string"
+      },
+      "domainKey": "key",
+      "matching": "allConditions",
+      "uniqueness": "single-writer prerequisite; no database uniqueness guarantee"
+    },
+    {
+      "name": "Processing Queue",
+      "columns": {
+        "key": "string",
+        "source_id": "string",
+        "status": "string",
+        "payload_json": "string"
+      },
+      "domainKey": "key",
+      "matching": "allConditions",
+      "uniqueness": "single-writer prerequisite; no database uniqueness guarantee"
+    },
+    {
+      "name": "Events",
+      "columns": {
+        "key": "string",
+        "source_id": "string",
+        "status": "string",
+        "payload_json": "string"
+      },
+      "domainKey": "key",
+      "matching": "allConditions",
+      "uniqueness": "single-writer prerequisite; no database uniqueness guarantee"
+    }
+  ]
+}

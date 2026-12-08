@@ -1,0 +1,5 @@
+# Evaluate direct image Source Evidence explicitly
+
+A second model transcription duplicates evidence already present in individual printed-line quotes and detects self-inconsistency rather than independently proving visual accuracy. Adopt an explicit image-source-lines-v2 reader policy while retaining strict image-transcription-v1 as the unconfigured default. Future output declares a version and Source Post revision; unchanged legacy output may be replay-evaluated only with an audit identifying its missing model protocol and outer-job source attribution. Never rewrite or relabel the original response.
+
+Record bounded title-prefix and leading-@ syntax derivations and bind evaluation policy/audit into durable approvals and Calendar continuation. This improves availability for supported direct evidence without claiming independent image verification. Production config opt-in and future schema changes supersede Task19's future-only restriction solely for explicitly audited legacy reader evaluation. Native proof remains a separate gate.

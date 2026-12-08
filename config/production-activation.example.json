@@ -1,0 +1,37 @@
+{
+  "phase": "preview",
+  "manualMode": "preview",
+  "spendApproved": false,
+  "billingCycleCapUsd": 1,
+  "autoRecharge": false,
+  "contractVerified": false,
+  "oauthVerified": false,
+  "qualityValidated": false,
+  "allWritersSerialized": false,
+  "setlistVision": {
+    "enabled": false,
+    "autoSync": false,
+    "evidencePolicy": "image-source-lines-v2"
+  },
+  "setlistBackfill": {
+    "enabled": false,
+    "startTime": "YYYY-MM-DDTHH:MM:SSZ",
+    "endTime": "YYYY-MM-DDTHH:MM:SSZ"
+  },
+  "bootstrapStart": "YYYY-MM-DDTHH:MM:SSZ",
+  "bounds": {
+    "maxPages": 20,
+    "maxPosts": 100,
+    "pageSize": 5
+  },
+  "spotify": {
+    "credentialId": "YOUR_N8N_SPOTIFY_OAUTH2_CREDENTIAL_ID",
+    "credentialName": "Spotify Catalog — Client Credentials"
+  },
+  "setlistReview": {
+    "enabled": false,
+    "policy": "spotify-unique-title-v2",
+    "maxJobs": 4,
+    "evidencePolicy": "image-source-lines-v2"
+  }
+}

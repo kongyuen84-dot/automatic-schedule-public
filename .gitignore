@@ -1,0 +1,7 @@
+.runtime/
+.env
+.env.*
+!.env.example
+config/production-activation.json
+node_modules/
+*.log

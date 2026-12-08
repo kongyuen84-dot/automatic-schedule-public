@@ -1,0 +1,62 @@
+{
+  "source": "outputs/x-api-live-pilot.json, execution83; manually labelled from original post text",
+  "events": [
+    {
+      "sourcePostIds": ["2128797455164788852", "2128495722005664208"],
+      "fields": {
+        "title": "『SPARK 2026 -秋葉原冬祭-』",
+        "date": "2026-12-05",
+        "venue": "ベルサール秋葉原 / 秋葉原コンベンションホール 含む他複数会場",
+        "doors": "09:00",
+        "show": "09:30",
+        "performance": "15:20",
+        "performanceEnd": "15:45",
+        "meetAndGreet": "15:55",
+        "meetAndGreetEnd": "16:55",
+        "festivalBooth": "17:40",
+        "festivalBoothEnd": "18:30",
+        "ticketUrl": "https://t.co/eKYEfP7Azo"
+      },
+      "ticketSales": [
+        {"label": "一般販売(一般チケット)", "period": "2026/11/5 (木) 21:00 - 2026/12/4 (金) 23:59"},
+        {"label": "一般販売(VIPチケット)", "period": "2026/11/16 (月) 21:00 - 2026/12/4 (金) 23:59"}
+      ]
+    },
+    {
+      "sourcePostIds": ["2128444153117970725"],
+      "fields": {
+        "title": "『「アイドル甲子園 in Spotify O-EAST」-DAY1- supported by My-th』",
+        "date": "2027-01-02",
+        "venue": "Spotify O-EAST",
+        "doors": "09:30",
+        "show": "10:00",
+        "ticketUrl": "https://t.co/gSuxcfho9V"
+      },
+      "ticketSales": [{"label": "販売期間", "period": "12月4日20:00-1月2日9:29"}]
+    },
+    {
+      "sourcePostIds": ["2128444136072057062"],
+      "fields": {
+        "title": "『「アイドル甲子園 in Spotify O-EAST」-DAY2- supported by My-th』",
+        "date": "2027-01-03",
+        "venue": "Spotify O-EAST",
+        "doors": "08:00",
+        "show": "08:30",
+        "ticketUrl": "https://t.co/chnODbHoms"
+      },
+      "ticketSales": [{"label": "販売期間", "period": "12月4日21:00-1月3日7:59"}]
+    },
+    {
+      "sourcePostIds": ["2128444132809163000"],
+      "fields": {
+        "title": "『「アイドル甲子園 in Spotify O-EAST」-DAY3- supported by My-th』",
+        "date": "2027-01-04",
+        "venue": "Spotify O-EAST",
+        "doors": "08:00",
+        "show": "08:30",
+        "ticketUrl": "https://t.co/RlP53wpLWt"
+      },
+      "ticketSales": [{"label": "販売期間", "period": "12月4日22:00-1月4日7:59"}]
+    }
+  ]
+}

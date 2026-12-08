@@ -1,0 +1,29 @@
+# Processing cycle and native preview
+
+Presentation update (2026-12-04): CLI and native terminal output share `src/event-preview.mjs`. Their `events` expose `date` only, with title, venue, Japan timezone and description. Calendar start/end request fields remain inside the coordinator command/result frame and saved execution trace. Native halted output retains the exact frame at `technicalRecovery.resumeState`; the public `runCycle` API and its `resumeState` contract are unchanged.
+顯示更新：命令列同 n8n 最後輸出共用單一日期預覽；內部 Calendar 格式保留喺處理框架。原生流程失敗時，恢復框架放喺 technicalRecovery.resumeState。
+
+Node 24 or later; no dependencies. `npm test` checks the approved coordinator outcome seam. `npm run preview` prints a clearly labelled screenshot transcription through in-memory external table adapters; this command does not persist production data. `npm run build:workflow` regenerates the disabled native n8n export from the same core source.
+
+`src/coordinator.mjs` exports `runCycle(input, {tables, resumeState?})`. A table adapter implements `get(tableName, key) -> rows[]` and `upsert(tableName, key, row) -> rows[]`. Each row has string columns `key`, `source_id`, `status`, `payload_json`; the versioned JSON payload contains structured values. A Get must return every matching row so duplicate keys can be reviewed. A successful upsert must return exactly one row. Serialization of all writers is a deployment prerequisite; upsert is not a uniqueness constraint or lock.
+
+`fixtures/screenshot-cycle.mjs` is the input contract example. Source Posts retain provenance, text, source URL, revision, author, media and references. Extraction is independently supplied, with `sourcePostIds`, populated `fields`, and optional `ticketSales`. Each field contains `raw`, `normalized`, and evidence (`sourcePostId`, `sourceUrl`, exact `quote`, `modality`, `extractionRun`, explicit `derivation`). Missing optional fields are omitted/null. Date derivation is limited to explicit Japanese year/month/day to ISO; no missing year is guessed. Known labelled attendance times are validated separately from ticket periods. Unrecognized time labels conservatively become Review Items. This deterministic validator does not establish correctness for every possible Japanese announcement.
+
+`startCycle(input)` and `nextStep(state, response?)` expose the serializable native-node interpreter boundary, rather than a custom analysis server. A step emits `{state, command}`, `{state, done, result}`, or `{state, halted, error}`. Table commands are `table.get` and `table.upsert`; responses are `{rows}` or `{error}`. Every state/command is JSON-safe. A failed command stays pending; callers retain and retry that exact frame. `runCycle` accepts its retained `resumeState`, with the frozen input taking precedence over a replacement input. Result Events and Calendar plans become visible only after Event persistence is acknowledged. The final Sync State marker follows Raw Posts and recoverable Processing Queue writes. Ticket 02 extends intake checkpoints; ticket 03 extends model commands; ticket 04 extends actual Calendar commands.
+
+The four contracts are:
+
+| Native Data Table | Key | JSON payload |
+| --- | --- | --- |
+| Sync State | source ID | cycle ID, status, completed cursor, pagination checkpoint and retry state |
+| Raw Posts | source ID + post ID + revision | original normalized Source Post and retrieval time |
+| Processing Queue | `text:` + cycle ID | frozen extraction batch, source IDs, attempts, retry state, result/review reason |
+| Events | immutable namespace/source/anchor-post occurrence key | Event identity, matching references, normalized fields, field evidence, Schedule Segments, review and Calendar mapping |
+
+`workflows/automatic-schedule-preview.json` uses native Manual Trigger, Code, Switch and Data Table nodes. It embeds the same dependency-free core through the generator. Import it inactive, create the four project-scoped tables named above with the string columns in `workflows/data-table-contracts.json`, then execute manually. The workflow selects tables by name. It contains no credentials or Calendar mutation nodes. Native node errors are routed to a retained failure output with its pending command; execution saving is enabled. Missing tables fail visibly, preserving the frame in the execution rather than claiming durable completion. Recovery after complete process loss still requires the retained execution or replay from persisted jobs; this ticket does not promise a transaction across tables.
+
+The fixture preserves the screenshot's Event date, venue, doors/show and two ticket-sale periods. It does not claim an actual X post ID, actual X URL, inferred sale year, performance end or meet-and-greet time. This slice implements one complete announcement and same-input replay; cross-post matching, intake, model execution and Calendar writes belong to later tickets. Live X/API access and Google credentials remain deployment gates; user has requested local preview first.
+
+TDD record (2026-12-03): first cycle failed on missing coordinator, then passed; invented Event identity failed then passed; ticket-sale/show confusion failed then passed; foreign Event ownership failed then passed; frozen retry/resume failed then passed. Additional invalid/missing evidence/date/attendance and same-input replay regressions exercise the same cycle interface. Source expected values come from the supplied screenshot preview, not generated implementation snapshots.
+
+The separate inactive X template adds native `source.resolveAccount` and `source.fetchPage` commands with status/headers/body responses. See [X intake and recovery](x-intake.md) for the configurable verified-contract gate, durable window, deferred vision/review and frozen text-batch contract. The screenshot preview remains credentialless.
